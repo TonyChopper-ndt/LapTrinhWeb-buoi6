@@ -1,0 +1,19 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Sua san pham";
+}
+
+<h1>Sua san pham</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="simple-form">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ImageUrl" />
+    <partial name="_ProductForm" model="Model" />
+    <button type="submit" class="btn btn-primary">Luu</button>
+    <a asp-action="Index" class="btn btn-secondary">Tro lai</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

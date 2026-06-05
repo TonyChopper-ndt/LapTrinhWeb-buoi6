@@ -1,0 +1,18 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Sua danh muc";
+}
+
+<h1>Sua danh muc</h1>
+
+<form asp-action="Edit" method="post" class="simple-form">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_CategoryForm" model="Model" />
+    <button type="submit" class="btn btn-primary">Luu</button>
+    <a asp-action="Index" class="btn btn-secondary">Tro lai</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

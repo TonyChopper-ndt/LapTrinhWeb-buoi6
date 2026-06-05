@@ -1,0 +1,54 @@
+@model ProductIndexViewModel
+
+@{
+    ViewData["Title"] = "San pham";
+}
+
+<div class="product-page">
+    <div class="page-header-row">
+        <div>
+            <h1>San pham</h1>
+            <p>Xem danh sach san pham theo danh muc.</p>
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="admin-actions">
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="btn btn-primary">Quan ly san pham</a>
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" class="btn btn-outline-primary">Quan ly danh muc</a>
+            </div>
+        }
+    </div>
+
+    <div class="category-filter">
+        <a asp-action="Index" class="btn @(Model.CategoryId == null ? "btn-primary" : "btn-outline-primary")">Tat ca</a>
+        @foreach (var category in Model.Categories)
+        {
+            <a asp-action="Index" asp-route-categoryId="@category.Id" class="btn @(Model.CategoryId == category.Id ? "btn-primary" : "btn-outline-primary")">@category.Name</a>
+        }
+    </div>
+
+    <div class="product-grid">
+        @foreach (var product in Model.Products)
+        {
+            <div class="product-card">
+                <div class="product-image">
+                    @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" />
+                    }
+                    else
+                    {
+                        <span>Image</span>
+                    }
+                </div>
+                <div class="product-body">
+                    <h2>@product.Name</h2>
+                    <p>@product.Category?.Name</p>
+                    <strong>@product.Price.ToString("N0") VND</strong>
+                    <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-sm btn-outline-primary">Chi tiet</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

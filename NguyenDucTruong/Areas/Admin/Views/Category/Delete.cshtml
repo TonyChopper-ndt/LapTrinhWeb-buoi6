@@ -1,0 +1,21 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Xoa danh muc";
+}
+
+<h1>Xoa danh muc</h1>
+
+<div class="alert alert-danger">
+    Ban co chac muon xoa danh muc <strong>@Model.Name</strong>?
+    @if (Model.Products.Any())
+    {
+        <p class="mb-0">Tat ca san pham thuoc danh muc nay cung se bi xoa.</p>
+    }
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xac nhan xoa</button>
+    <a asp-action="Index" class="btn btn-secondary">Huy</a>
+</form>

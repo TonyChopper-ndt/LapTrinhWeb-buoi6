@@ -1,0 +1,64 @@
+@model WeatherViewModel
+
+@{
+    ViewData["Title"] = "Du bao thoi tiet";
+}
+
+<section class="weather-page">
+    <div class="weather-header">
+        <h1>Du bao thoi tiet</h1>
+        <p>Nhap ten thanh pho hoac toa do de xem thoi tiet hien tai va du bao 5 ngay.</p>
+    </div>
+
+    <form class="weather-search" asp-controller="Weather" asp-action="Index" method="post">
+        <input asp-for="SearchText" class="form-control" placeholder="Vi du: Ho Chi Minh hoac 10.762622,106.660172" />
+        <button type="submit" class="btn btn-primary">Xem thoi tiet</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-warning mt-3">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (Model.HasResult)
+    {
+        <div class="current-weather">
+            <div>
+                <p class="weather-label">Dia diem</p>
+                <h2>@Model.LocationName</h2>
+                <p class="weather-status">@Model.WeatherStatus</p>
+            </div>
+
+            <div class="temperature-box">
+                <span>@Model.Temperature.ToString("0")</span>
+                <sup>°C</sup>
+            </div>
+        </div>
+
+        <div class="weather-details">
+            <div>
+                <p>Do am</p>
+                <strong>@Model.Humidity%</strong>
+            </div>
+            <div>
+                <p>Toc do gio</p>
+                <strong>@Model.WindSpeed.ToString("0.0") km/h</strong>
+            </div>
+        </div>
+
+        <h3 class="forecast-title">Du bao 5 ngay tiep theo</h3>
+
+        <div class="forecast-list">
+            @foreach (var item in Model.ForecastDays)
+            {
+                <div class="forecast-card">
+                    <strong>@item.Date</strong>
+                    <span>@item.WeatherStatus</span>
+                    <p>@item.MinTemperature.ToString("0")°C - @item.MaxTemperature.ToString("0")°C</p>
+                </div>
+            }
+        </div>
+    }
+</section>

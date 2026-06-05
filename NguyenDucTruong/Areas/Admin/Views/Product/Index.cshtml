@@ -1,0 +1,45 @@
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Quan ly san pham";
+}
+
+<div class="page-header-row">
+    <div>
+        <h1>Quan ly san pham</h1>
+        <p>Admin co the them, sua va xoa san pham.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">Them san pham</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Ten</th>
+            <th>Gia</th>
+            <th>Danh muc</th>
+            <th>Anh</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Price.ToString("N0") VND</td>
+                <td>@product.Category?.Name</td>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" alt="@product.Name" class="table-image" />
+                    }
+                </td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-warning">Sua</a>
+                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-danger">Xoa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

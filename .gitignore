@@ -1,0 +1,16 @@
+.vs/
+bin/
+obj/
+**/bin/
+**/obj/
+
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+TestResults/
+*.log
+
+NguyenDucTruong/wwwroot/images/*
+!NguyenDucTruong/wwwroot/images/.gitkeep

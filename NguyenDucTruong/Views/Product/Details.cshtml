@@ -1,0 +1,26 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Chi tiet san pham";
+}
+
+<div class="product-detail">
+    <div class="product-detail-image">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" alt="@Model.Name" />
+        }
+        else
+        {
+            <span>Image</span>
+        }
+    </div>
+
+    <div>
+        <h1>@Model.Name</h1>
+        <p class="text-muted">@Model.Category?.Name</p>
+        <h3>@Model.Price.ToString("N0") VND</h3>
+        <p>@Model.Description</p>
+        <a asp-action="Index" class="btn btn-secondary">Tro lai</a>
+    </div>
+</div>

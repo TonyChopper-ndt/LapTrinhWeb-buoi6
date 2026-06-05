@@ -1,0 +1,17 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Xoa san pham";
+}
+
+<h1>Xoa san pham</h1>
+
+<div class="alert alert-danger">
+    Ban co chac muon xoa san pham <strong>@Model.Name</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Xac nhan xoa</button>
+    <a asp-action="Index" class="btn btn-secondary">Huy</a>
+</form>
